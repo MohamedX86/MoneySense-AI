@@ -1,0 +1,184 @@
+﻿
+> app.py:530:if page == "Currency Scanner":
+  app.py:531:
+  app.py:532:    st.header("📷 Currency Scanner")
+  app.py:533:
+  app.py:534:    st.write(
+  app.py:535:        "Scan multiple Egyptian banknotes "
+  app.py:536:        "and calculate their total value."
+  app.py:537:    )
+  app.py:538:
+  app.py:539:    camera_col, upload_col = st.columns(2)
+  app.py:540:
+  app.py:541:    camera_image = None
+  app.py:542:
+  app.py:543:    with camera_col:
+  app.py:544:
+  app.py:545:        st.subheader("Camera Scanner")
+  app.py:546:
+  app.py:547:        if not st.session_state.camera_open:
+  app.py:548:
+  app.py:549:            if st.button("📷 Open Camera"):
+  app.py:550:
+  app.py:551:                st.session_state.camera_open = True
+  app.py:552:                st.rerun()
+  app.py:553:
+  app.py:554:        else:
+  app.py:555:
+  app.py:556:            if st.button("✖ Close Camera"):
+  app.py:557:
+  app.py:558:                st.session_state.camera_open = False
+  app.py:559:                st.rerun()
+  app.py:560:
+  app.py:561:            camera_image = st.camera_input(
+  app.py:562:                "Capture banknotes",
+  app.py:563:                key="main_camera"
+  app.py:564:            )
+  app.py:565:
+  app.py:566:    with upload_col:
+  app.py:567:
+  app.py:568:        st.subheader("Upload Image")
+  app.py:569:
+  app.py:570:        uploaded_image = st.file_uploader(
+  app.py:571:            "Choose an image",
+  app.py:572:            type=["jpg", "jpeg", "png"],
+  app.py:573:            key="main_upload"
+  app.py:574:        )
+  app.py:575:
+  app.py:576:    selected_image = (
+  app.py:577:        camera_image
+  app.py:578:        if camera_image is not None
+  app.py:579:        else uploaded_image
+  app.py:580:    )
+  app.py:581:
+  app.py:582:    if selected_image is not None:
+  app.py:583:
+  app.py:584:        image_bytes = selected_image.getvalue()
+  app.py:585:        token = image_token(image_bytes)
+  app.py:586:
+  app.py:587:        if token != st.session_state.main_token:
+  app.py:588:
+  app.py:589:            st.session_state.main_image = None
+  app.py:590:            st.session_state.main_annotated = None
+  app.py:591:            st.session_state.main_detections = []
+  app.py:592:            st.session_state.main_token = token
+  app.py:593:
+  app.py:594:        if st.session_state.main_image is None:
+  app.py:595:
+  app.py:596:            if st.button(
+  app.py:597:                "🔍 Analyze Currency",
+  app.py:598:                key="analyze_main"
+  app.py:599:            ):
+  app.py:600:
+  app.py:601:                with st.spinner(
+  app.py:602:                    "Analyzing Egyptian currency..."
+  app.py:603:                ):
+  app.py:604:
+  app.py:605:                    original, annotated, detections = (
+  app.py:606:                        analyze_image(image_bytes)
+  app.py:607:                    )
+  app.py:608:
+  app.py:609:                    st.session_state.main_image = original
+  app.py:610:                    st.session_state.main_annotated = annotated
+  app.py:611:                    st.session_state.main_detections = detections
+  app.py:612:
+  app.py:613:                st.rerun()
+  app.py:614:
+  app.py:615:        if st.session_state.main_image is not None:
+  app.py:616:
+  app.py:617:            image_col, result_col = st.columns(
+  app.py:618:                [1.3, 1]
+  app.py:619:            )
+  app.py:620:
+  app.py:621:            with image_col:
+  app.py:622:
+  app.py:623:                st.subheader("Scanned Image")
+  app.py:624:
+  app.py:625:                st.image(
+  app.py:626:                    st.session_state.main_annotated,
+  app.py:627:                    use_container_width=True
+  app.py:628:                )
+  app.py:629:
+  app.py:630:            with result_col:
+  app.py:631:
+  app.py:632:                st.subheader("Detected Currencies")
+  app.py:633:
+  app.py:634:                detections = (
+  app.py:635:                    st.session_state.main_detections
+  app.py:636:                )
+  app.py:637:
+  app.py:638:                if detections:
+  app.py:639:
+  app.py:640:                    for index, item in enumerate(detections):
+  app.py:641:
+  app.py:642:                        st.write(
+  app.py:643:                            f"Detection {index + 1}"
+  app.py:644:                        )
+  app.py:645:
+  app.py:646:                        options = [
+  app.py:647:                            "Ignore detection"
+  app.py:648:                        ] + list(CURRENCY_VALUES.keys())
+  app.py:649:
+  app.py:650:                        current = item["name"]
+  app.py:651:
+  app.py:652:                        if current not in options:
+  app.py:653:                            current = "Ignore detection"
+  app.py:654:
+  app.py:655:                        selected = st.selectbox(
+  app.py:656:                            f"Currency {index + 1}",
+  app.py:657:                            options,
+  app.py:658:                            index=options.index(current),
+  app.py:659:                            key=f"main_fix_{index}"
+  app.py:660:                        )
+  app.py:661:
+  app.py:662:                        item["name"] = (
+  app.py:663:                            None
+  app.py:664:                            if selected == "Ignore detection"
+  app.py:665:                            else selected
+  app.py:666:                        )
+  app.py:667:
+  app.py:668:                        st.caption(
+  app.py:669:                            f"AI Confidence: "
+  app.py:670:                            f"{item['confidence']:.2%}"
+  app.py:671:                        )
+  app.py:672:
+  app.py:673:                    verified = [
+  app.py:674:                        item for item in detections
+  app.py:675:                        if item["name"] is not None
+  app.py:676:                    ]
+  app.py:677:
+  app.py:678:                    total = calculate_total(verified)
+  app.py:679:
+  app.py:680:                    st.divider()
+  app.py:681:
+  app.py:682:                    st.metric(
+  app.py:683:                        "Total Currency Value",
+  app.py:684:                        f"{total:.2f} EGP"
+  app.py:685:                    )
+  app.py:686:
+  app.py:687:                    st.metric(
+  app.py:688:                        "Detected Banknotes",
+  app.py:689:                        len(verified)
+  app.py:690:                    )
+  app.py:691:
+  app.py:692:                    if st.button(
+  app.py:693:                        "🔊 Speak Total Amount"
+  app.py:694:                    ):
+  app.py:695:
+  app.py:696:                        speak_arabic(
+  app.py:697:                            f"إجمالي المبلغ هو "
+  app.py:698:                            f"{total} جنيه مصري"
+  app.py:699:                        )
+  app.py:700:
+  app.py:701:                    if st.button(
+  app.py:702:                        "Use Amount in Purchase Assistant"
+  app.py:703:                    ):
+  app.py:704:
+  app.py:705:                        st.session_state.purchase_cash = total
+  app.py:706:
+  app.py:707:                        st.success(
+  app.py:708:                            "Amount transferred to Purchase Assistant."
+  app.py:709:                        )
+  app.py:710:
+
+

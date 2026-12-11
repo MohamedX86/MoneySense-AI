@@ -1,0 +1,58 @@
+﻿
+  app.py:58:# =====================================================
+  app.py:59:
+> app.py:60:st.markdown("""
+  app.py:61:<style>
+  app.py:62:
+  app.py:63:.stApp {
+  app.py:64:    background: #F4F8F6;
+  app.py:282:# =====================================================
+  app.py:283:
+> app.py:284:def image_token(image_bytes):
+  app.py:285:
+  app.py:286:    return hashlib.md5(image_bytes).hexdigest()
+  app.py:287:
+  app.py:288:
+> app.py:289:def analyze_image(image_bytes):
+  app.py:290:
+  app.py:291:    image = Image.open(
+  app.py:292:        io.BytesIO(image_bytes)
+  app.py:293:    ).convert("RGB")
+  app.py:325:
+  app.py:326:
+> app.py:327:def calculate_total(detections):
+  app.py:328:
+  app.py:329:    return round(
+  app.py:330:        sum(
+  app.py:331:            CURRENCY_VALUES.get(item["name"], 0)
+  app.py:340:# =====================================================
+  app.py:341:
+> app.py:342:def speak_arabic(message):
+  app.py:343:
+  app.py:344:    try:
+  app.py:345:        from gtts import gTTS
+  app.py:346:
+  app.py:484:# =====================================================
+  app.py:485:
+> app.py:486:st.markdown(
+> app.py:487:    '<div class="main-title">MoneySense AI</div>',
+  app.py:488:    unsafe_allow_html=True
+  app.py:489:)
+  app.py:490:
+> app.py:491:st.markdown(
+> app.py:492:    '<div class="subtitle">'
+  app.py:493:    'Intelligent Egyptian Currency Assistant'
+  app.py:494:    '</div>',
+  app.py:495:    unsafe_allow_html=True
+  app.py:496:)
+  app.py:1228:st.divider()
+  app.py:1229:
+> app.py:1230:st.markdown(
+  app.py:1231:    """
+> app.py:1232:    <div class="subtitle">
+  app.py:1233:        MoneySense AI
+  app.py:1234:        <br>
+  app.py:1235:        Powered by YOLO11n
+  app.py:1236:        <br>
+
+

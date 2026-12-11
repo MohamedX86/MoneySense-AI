@@ -1,0 +1,110 @@
+﻿
+            image_col, result_col = st.columns(
+                [1.3, 1]
+            )
+
+            with image_col:
+
+                st.subheader("Scanned Image")
+
+                st.image(
+                    st.session_state.main_annotated,
+                    use_container_width=True
+                )
+
+            with result_col:
+
+                st.subheader("Detected Currencies")
+
+                detections = (
+                    st.session_state.main_detections
+                )
+
+                if detections:
+
+                    for index, item in enumerate(detections):
+
+                        st.write(
+                            f"Detection {index + 1}"
+                        )
+
+                        options = [
+                            "Ignore detection"
+                        ] + list(CURRENCY_VALUES.keys())
+
+                        current = item["name"]
+
+                        if current not in options:
+                            current = "Ignore detection"
+
+                        selected = st.selectbox(
+                            f"Currency {index + 1}",
+                            options,
+                            index=options.index(current),
+                            key=f"main_fix_{index}"
+                        )
+
+                        item["name"] = (
+                            None
+                            if selected == "Ignore detection"
+                            else selected
+                        )
+
+                        st.caption(
+                            f"AI Confidence: "
+                            f"{item['confidence']:.2%}"
+                        )
+
+                    verified = [
+                        item for item in detections
+                        if item["name"] is not None
+                    ]
+
+                    total = calculate_total(verified)
+
+                    st.divider()
+
+                    st.metric(
+                        "Total Currency Value",
+                        f"{total:.2f} EGP"
+                    )
+
+                    st.metric(
+                        "Detected Banknotes",
+                        len(verified)
+                    )
+
+                    if st.button(
+                        "ðŸ”Š Speak Total Amount"
+                    ):
+
+                        speak_arabic(
+                            f"Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø¨Ù„Øº Ù‡Ùˆ "
+                            f"{total} Ø¬Ù†ÙŠÙ‡ Ù…ØµØ±ÙŠ"
+                        )
+
+                    if st.button(
+                        "Use Amount in Purchase Assistant"
+                    ):
+
+                        st.session_state.purchase_cash = total
+
+                        st.success(
+                            "Amount transferred to Purchase Assistant."
+                        )
+
+                else:
+
+                    st.warning(
+                        "No currency detected. "
+                        "Try a clearer image."
+                    )
+
+
+# =====================================================
+# 11. PURCHASE ASSISTANT
+# =====================================================
+
+if page == "Purchase Assistant":
+
+    st.header("ðŸ›’ Purchase Assistant")

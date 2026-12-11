@@ -1,0 +1,80 @@
+EMPTY LABEL FILES REPORT
+==================================================
+
+1. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\download-6-_jpg.rf.3019d212c0cd6f49cd7c3d5791c62327.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\download-6-_jpg.rf.3019d212c0cd6f49cd7c3d5791c62327.jpg
+
+2. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\download-6-_jpg.rf.b1b04cbe450c0180455184883eefde9f.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\download-6-_jpg.rf.b1b04cbe450c0180455184883eefde9f.jpg
+
+3. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\download-6-_jpg.rf.bde235811dd6cb07c669d9749cbc787f.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\download-6-_jpg.rf.bde235811dd6cb07c669d9749cbc787f.jpg
+
+4. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\images-56-_jpg.rf.011bbc043dd049eaf569af6b827af83a.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\images-56-_jpg.rf.011bbc043dd049eaf569af6b827af83a.jpg
+
+5. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\images-56-_jpg.rf.2827e986f8e7d59b9d15d4b4faa3243b.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\images-56-_jpg.rf.2827e986f8e7d59b9d15d4b4faa3243b.jpg
+
+6. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\images-56-_jpg.rf.96b727254b681002071c5430acbd11c0.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\images-56-_jpg.rf.96b727254b681002071c5430acbd11c0.jpg
+
+7. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221127213528_jpg.rf.0296ac74967d8b2cc292f9f6124d4d83.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221127213528_jpg.rf.0296ac74967d8b2cc292f9f6124d4d83.jpg
+
+8. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221127213528_jpg.rf.0bb83ab3229eeb6f84a5a8749b3a7ee6.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221127213528_jpg.rf.0bb83ab3229eeb6f84a5a8749b3a7ee6.jpg
+
+9. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221127213528_jpg.rf.2a2188a98de05f799f5faf0f2baec03d.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221127213528_jpg.rf.2a2188a98de05f799f5faf0f2baec03d.jpg
+
+10. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221222233805_jpg.rf.0778677e18d8044da4ac7a7de5e67f09.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221222233805_jpg.rf.0778677e18d8044da4ac7a7de5e67f09.jpg
+
+11. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221222233805_jpg.rf.601256599d9b34ed162412035ce311ea.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221222233805_jpg.rf.601256599d9b34ed162412035ce311ea.jpg
+
+12. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221222233805_jpg.rf.cb2b5083da48bec06a8f930f45827b53.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221222233805_jpg.rf.cb2b5083da48bec06a8f930f45827b53.jpg
+
+13. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221223004108_jpg.rf.c08b1f34a12acdcb2078d6ab5dd59e47.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221223004108_jpg.rf.c08b1f34a12acdcb2078d6ab5dd59e47.jpg
+
+14. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221223004108_jpg.rf.e113decf281ca2092e0ff3492fb412a0.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221223004108_jpg.rf.e113decf281ca2092e0ff3492fb412a0.jpg
+
+15. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG20221223004108_jpg.rf.ff4efd20edbed2906d4cb87e63b077d8.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG20221223004108_jpg.rf.ff4efd20edbed2906d4cb87e63b077d8.jpg
+
+16. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG_0094_JPG.rf.40402d9aeb7f3d9402ea74780074d6cc.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG_0094_JPG.rf.40402d9aeb7f3d9402ea74780074d6cc.jpg
+
+17. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG_0094_JPG.rf.a98ab9e7d8eed525e016d2a03c433827.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG_0094_JPG.rf.a98ab9e7d8eed525e016d2a03c433827.jpg
+
+18. Split: TRAIN
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\train\labels\IMG_0094_JPG.rf.d4b37b2d48afe8a6ea44d6833c875fcc.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\train\images\IMG_0094_JPG.rf.d4b37b2d48afe8a6ea44d6833c875fcc.jpg
+
+19. Split: VALID
+Label: D:\MoneySense-AI\data\processed\eg_currency_detection\valid\labels\54_jpeg.rf.b05a4bf69970d52d38d42303a1237347.txt
+Image: D:\MoneySense-AI\data\processed\eg_currency_detection\valid\images\54_jpeg.rf.b05a4bf69970d52d38d42303a1237347.jpg
+
+Total empty labels: 19

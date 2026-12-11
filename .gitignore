@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large dataset folders
+data/raw/
+data/processed/
+data/annotation_review/
+
+# Training runs / weights
+runs/
+
+# Local tool folders
+.claude/
+.agents/
+
+# Secrets
+.env

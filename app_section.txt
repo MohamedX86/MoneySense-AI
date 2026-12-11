@@ -1,0 +1,180 @@
+﻿# =====================================================
+# 10. CURRENCY SCANNER
+# =====================================================
+
+if page == "Currency Scanner":
+
+    st.header("ðŸ“· Currency Scanner")
+
+    st.write(
+        "Scan multiple Egyptian banknotes "
+        "and calculate their total value."
+    )
+
+    camera_col, upload_col = st.columns(2)
+
+    camera_image = None
+
+    with camera_col:
+
+        st.subheader("Camera Scanner")
+
+        if not st.session_state.camera_open:
+
+            if st.button("ðŸ“· Open Camera"):
+
+                st.session_state.camera_open = True
+                st.rerun()
+
+        else:
+
+            if st.button("âœ– Close Camera"):
+
+                st.session_state.camera_open = False
+                st.rerun()
+
+            camera_image = st.camera_input(
+                "Capture banknotes",
+                key="main_camera"
+            )
+
+    with upload_col:
+
+        st.subheader("Upload Image")
+
+        uploaded_image = st.file_uploader(
+            "Choose an image",
+            type=["jpg", "jpeg", "png"],
+            key="main_upload"
+        )
+
+    selected_image = (
+        camera_image
+        if camera_image is not None
+        else uploaded_image
+    )
+
+    if selected_image is not None:
+
+        image_bytes = selected_image.getvalue()
+        token = image_token(image_bytes)
+
+        if token != st.session_state.main_token:
+
+            st.session_state.main_image = None
+            st.session_state.main_annotated = None
+            st.session_state.main_detections = []
+            st.session_state.main_token = token
+
+        if st.session_state.main_image is None:
+
+            if st.button(
+                "ðŸ” Analyze Currency",
+                key="analyze_main"
+            ):
+
+                with st.spinner(
+                    "Analyzing Egyptian currency..."
+                ):
+
+                    original, annotated, detections = (
+                        analyze_image(image_bytes)
+                    )
+
+                    st.session_state.main_image = original
+                    st.session_state.main_annotated = annotated
+                    st.session_state.main_detections = detections
+
+                st.rerun()
+
+        if st.session_state.main_image is not None:
+
+            image_col, result_col = st.columns(
+                [1.3, 1]
+            )
+
+            with image_col:
+
+                st.subheader("Scanned Image")
+
+                st.image(
+                    st.session_state.main_annotated,
+                    use_container_width=True
+                )
+
+            with result_col:
+
+                st.subheader("Detected Currencies")
+
+                detections = (
+                    st.session_state.main_detections
+                )
+
+                if detections:
+
+                    for index, item in enumerate(detections):
+
+                        st.write(
+                            f"Detection {index + 1}"
+                        )
+
+                        options = [
+                            "Ignore detection"
+                        ] + list(CURRENCY_VALUES.keys())
+
+                        current = item["name"]
+
+                        if current not in options:
+                            current = "Ignore detection"
+
+                        selected = st.selectbox(
+                            f"Currency {index + 1}",
+                            options,
+                            index=options.index(current),
+                            key=f"main_fix_{index}"
+                        )
+
+                        item["name"] = (
+                            None
+                            if selected == "Ignore detection"
+                            else selected
+                        )
+
+                        st.caption(
+                            f"AI Confidence: "
+                            f"{item['confidence']:.2%}"
+                        )
+
+                    verified = [
+                        item for item in detections
+                        if item["name"] is not None
+                    ]
+
+                    total = calculate_total(verified)
+
+                    st.divider()
+
+                    st.metric(
+                        "Total Currency Value",
+                        f"{total:.2f} EGP"
+                    )
+
+                    st.metric(
+                        "Detected Banknotes",
+                        len(verified)
+                    )
+
+                    if st.button(
+                        "ðŸ”Š Speak Total Amount"
+                    ):
+
+                        speak_arabic(
+                            f"Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø¨Ù„Øº Ù‡Ùˆ "
+                            f"{total} Ø¬Ù†ÙŠÙ‡ Ù…ØµØ±ÙŠ"
+                        )
+
+                    if st.button(
+                        "Use Amount in Purchase Assistant"
+                    ):
+
+                        st.session_state.purchase_cash = total
